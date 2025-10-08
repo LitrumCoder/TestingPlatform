@@ -5,6 +5,7 @@ C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\obj\Debug\net8.0\Tes
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\obj\Debug\net8.0\TestingPlatform.csproj.CoreCompileInputs.cache
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\obj\Debug\net8.0\TestingPlatform.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\obj\Debug\net8.0\TestingPlatform.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\obj\Debug\net8.0\TestingPlatform.sourcelink.json
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\bin\Debug\net8.0\appsettings.json
 C:\Users\apric\source\repos\TestingPlatform\TestingPlatform\bin\Debug\net8.0\TestingPlatform.staticwebassets.endpoints.json

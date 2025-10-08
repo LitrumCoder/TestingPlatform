@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using TestingSystem.Data;
+using TestingPlatform.Models;
 
 namespace TestingPlatform.Controllers
 {
@@ -7,34 +9,57 @@ namespace TestingPlatform.Controllers
     [ApiController]
     public class Students : ControllerBase
     {
+        private readonly AppDbContext _db;
+
+        public Students(AppDbContext db)
+        {
+            _db = db;
+        }
+
         [HttpGet]
-        public IActionResult GetAllStudents() => Ok("Список студентов ");
+        public async Task<IActionResult> GetAllStudents()
+        {
+            var items = await _db.Students
+                .Include(s => s.User)
+                .Include(s => s.StudentGroups)
+                .ToListAsync();
+            return Ok(items);
+        }
 
         [HttpGet("{id:int}")]
-        public IActionResult GetStudentsById(int id)
+        public async Task<IActionResult> GetStudentsById(int id)
         {
             if (id <= 0) return BadRequest("Некорректный id");
-            if (id == 1) return Ok("Студент 1");
-            return NotFound();
+            var entity = await _db.Students.Include(s=>s.User).FirstOrDefaultAsync(s => s.Id == id);
+            if (entity == null) return NotFound();
+            return Ok(entity);
         }
         [HttpPost]
-        public IActionResult CreateStudent()
+        public async Task<IActionResult> CreateStudent([FromBody] Student student)
         {
-            return Created("/api/students/1", "Создан студент с id 1");
+            _db.Students.Add(student);
+            await _db.SaveChangesAsync();
+            return Created($"/api/students/{student.Id}", student);
         }
         [HttpPut("{id:int}")]
-        public IActionResult UpdateStudent(int id)
+        public async Task<IActionResult> UpdateStudent(int id, [FromBody] Student update)
         {
             if (id <= 0) return BadRequest("Некорректный id");
-            if (id != 1) return NotFound();
-
+            var entity = await _db.Students.FindAsync(id);
+            if (entity == null) return NotFound();
+            entity.Phone = update.Phone;
+            entity.VkProfileLink = update.VkProfileLink;
+            await _db.SaveChangesAsync();
             return NoContent();
         }
         [HttpDelete("{id:int}")]
-        public IActionResult DeleteStudent(int id)
+        public async Task<IActionResult> DeleteStudent(int id)
         {
             if (id <= 0) return BadRequest("Некорректный  id");
-            if (id != 1) return NotFound();
+            var entity = await _db.Students.FindAsync(id);
+            if (entity == null) return NotFound();
+            _db.Students.Remove(entity);
+            await _db.SaveChangesAsync();
             return NoContent();
         }
 

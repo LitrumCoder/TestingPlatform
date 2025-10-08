@@ -22,7 +22,5 @@ namespace TestingPlatform.Models
         public virtual ICollection<TestStudent> TestStudents { get; set; }
         public virtual ICollection<Attempt> Attempts { get; set; }
         public virtual ICollection<TestResult> TestResults { get; set; }
-
-
     }
 }

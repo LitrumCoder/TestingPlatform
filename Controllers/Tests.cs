@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using TestingSystem.Data;
+using TestingSystem.Models;
 
 namespace TestingPlatform.Controllers
 {
@@ -7,34 +9,58 @@ namespace TestingPlatform.Controllers
     [ApiController]
     public class Tests : ControllerBase
     {
+        private readonly AppDbContext _db;
+
+        public Tests(AppDbContext db)
+        {
+            _db = db;
+        }
+
         [HttpGet]
-        public IActionResult GetAllTests() => Ok("Список тетсов ");
+        public async Task<IActionResult> GetAllTests()
+        {
+            var items = await _db.Tests
+                .Include(t => t.Questions)
+                .ToListAsync();
+            return Ok(items);
+        }
 
         [HttpGet("{id:int}")]
-        public IActionResult GetTestById(int id)
+        public async Task<IActionResult> GetTestById(int id)
         {
             if (id <= 0) return BadRequest("Некорректный id");
-            if (id == 1) return Ok("Тест 1");
-            return NotFound();
+            var entity = await _db.Tests.Include(t=>t.Questions).FirstOrDefaultAsync(t => t.Id == id);
+            if (entity == null) return NotFound();
+            return Ok(entity);
         }
         [HttpPost]
-        public IActionResult CreateTest()
+        public async Task<IActionResult> CreateTest([FromBody] Test test)
         {
-            return Created("/api/tests/1", "Создан тест с id 1");
+            _db.Tests.Add(test);
+            await _db.SaveChangesAsync();
+            return Created($"/api/tests/{test.Id}", test);
         }
         [HttpPut("{id:int}")]
-        public IActionResult UpdateTest(int id)
+        public async Task<IActionResult> UpdateTest(int id, [FromBody] Test update)
         {
             if (id <= 0) return BadRequest("Некорректный id");
-            if (id != 1) return NotFound();
-
+            var entity = await _db.Tests.FindAsync(id);
+            if (entity == null) return NotFound();
+            entity.Title = update.Title;
+            entity.Description = update.Description;
+            entity.PublishedAt = update.PublishedAt;
+            entity.Deadline = update.Deadline;
+            await _db.SaveChangesAsync();
             return NoContent();
         }
         [HttpDelete("{id:int}")]
-        public IActionResult DeleteTest(int id)
+        public async Task<IActionResult> DeleteTest(int id)
         {
             if (id <= 0) return BadRequest("Некорректный  id");
-            if (id != 1) return NotFound();
+            var entity = await _db.Tests.FindAsync(id);
+            if (entity == null) return NotFound();
+            _db.Tests.Remove(entity);
+            await _db.SaveChangesAsync();
             return NoContent();
         }
     }

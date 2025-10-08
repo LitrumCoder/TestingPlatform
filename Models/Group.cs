@@ -1,5 +1,6 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
+using TestingSystem.Models;
 
 namespace TestingPlatform.Models
 {
@@ -23,6 +24,6 @@ namespace TestingPlatform.Models
         public virtual Course Course { get; set; }
         public virtual Project Project { get; set; }
         public virtual ICollection<StudentGroup> StudentGroups { get; set; }
-        public virtual ICollection<TestGroup> TestGroups { get; set; }
+        public virtual ICollection<TestGroup>  Tests { get; set; }
     } 
 }

@@ -7,7 +7,7 @@ namespace TestingPlatform.Models
     {
         public int Id { get; set; }
 
-        public DateTimeOffset StartedAt { get; set; } = DateTimeOffset.UtcNow;
+        public DateTimeOffset StartedAt { get; set; }
 
         public DateTimeOffset? SubmittedAt { get; set; }
 

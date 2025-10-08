@@ -16,7 +16,7 @@ namespace TestingSystem.Models
 
         public TestType Type { get; set; }
 
-        public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+        public DateTimeOffset CreatedAt { get; set; }
 
         public DateTimeOffset PublishedAt { get; set; }
 
@@ -30,13 +30,15 @@ namespace TestingSystem.Models
 
         public int? MaxAttempts { get; set; }
 
-        public virtual ICollection<Question> Questions { get; set; }
-        public virtual ICollection<TestStudent> TestStudents { get; set; }
-        public virtual ICollection<TestProject> TestProjects { get; set; }
-        public virtual ICollection<TestCourse> TestCourses { get; set; }
-        public virtual ICollection<TestGroup> TestGroups { get; set; }
-        public virtual ICollection<TestDirection> TestDirections { get; set; }
-        public virtual ICollection<Attempt> Attempts { get; set; }
-        public virtual ICollection<TestResult> TestResults { get; set; }
+        public  ICollection<Question> Questions { get; set; }
+        public ICollection<Attempt> Attempts { get; set; }
+        public ICollection<TestResult> TestResults { get; set; }
+
+        // Явные join-таблицы (адресные назначения)
+        public ICollection<TestStudent> TestStudents { get; set; }
+        public ICollection<TestGroup> TestGroups { get; set; }
+        public ICollection<TestCourse> TestCourses { get; set; }
+        public ICollection<TestProject> TestProjects { get; set; }
+        public ICollection<TestDirection> TestDirections { get; set; }
     }
 }

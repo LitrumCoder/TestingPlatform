@@ -155,7 +155,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "TestCourses",
+                name: "test_courses",
                 columns: table => new
                 {
                     TestId = table.Column<int>(type: "int", nullable: false),
@@ -163,15 +163,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TestCourses", x => new { x.TestId, x.CourseId });
+                    table.PrimaryKey("PK_test_courses", x => new { x.TestId, x.CourseId });
                     table.ForeignKey(
-                        name: "FK_TestCourses_Courses_CourseId",
+                        name: "FK_test_courses_Courses_CourseId",
                         column: x => x.CourseId,
                         principalTable: "Courses",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TestCourses_Tests_TestId",
+                        name: "FK_test_courses_Tests_TestId",
                         column: x => x.TestId,
                         principalTable: "Tests",
                         principalColumn: "Id",
@@ -179,7 +179,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "TestDirections",
+                name: "test_directions",
                 columns: table => new
                 {
                     TestId = table.Column<int>(type: "int", nullable: false),
@@ -187,15 +187,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TestDirections", x => new { x.TestId, x.DirectionId });
+                    table.PrimaryKey("PK_test_directions", x => new { x.TestId, x.DirectionId });
                     table.ForeignKey(
-                        name: "FK_TestDirections_Directions_DirectionId",
+                        name: "FK_test_directions_Directions_DirectionId",
                         column: x => x.DirectionId,
                         principalTable: "Directions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TestDirections_Tests_TestId",
+                        name: "FK_test_directions_Tests_TestId",
                         column: x => x.TestId,
                         principalTable: "Tests",
                         principalColumn: "Id",
@@ -203,7 +203,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "TestProjects",
+                name: "test_projects",
                 columns: table => new
                 {
                     TestId = table.Column<int>(type: "int", nullable: false),
@@ -211,15 +211,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TestProjects", x => new { x.TestId, x.ProjectId });
+                    table.PrimaryKey("PK_test_projects", x => new { x.TestId, x.ProjectId });
                     table.ForeignKey(
-                        name: "FK_TestProjects_Projects_ProjectId",
+                        name: "FK_test_projects_Projects_ProjectId",
                         column: x => x.ProjectId,
                         principalTable: "Projects",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TestProjects_Tests_TestId",
+                        name: "FK_test_projects_Tests_TestId",
                         column: x => x.TestId,
                         principalTable: "Tests",
                         principalColumn: "Id",
@@ -248,7 +248,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "TestGroups",
+                name: "test_groups",
                 columns: table => new
                 {
                     TestId = table.Column<int>(type: "int", nullable: false),
@@ -256,15 +256,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TestGroups", x => new { x.TestId, x.GroupId });
+                    table.PrimaryKey("PK_test_groups", x => new { x.TestId, x.GroupId });
                     table.ForeignKey(
-                        name: "FK_TestGroups_Groups_GroupId",
+                        name: "FK_test_groups_Groups_GroupId",
                         column: x => x.GroupId,
                         principalTable: "Groups",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TestGroups_Tests_TestId",
+                        name: "FK_test_groups_Tests_TestId",
                         column: x => x.TestId,
                         principalTable: "Tests",
                         principalColumn: "Id",
@@ -322,7 +322,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "StudentGroups",
+                name: "student_groups",
                 columns: table => new
                 {
                     StudentId = table.Column<int>(type: "int", nullable: false),
@@ -330,15 +330,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_StudentGroups", x => new { x.StudentId, x.GroupId });
+                    table.PrimaryKey("PK_student_groups", x => new { x.StudentId, x.GroupId });
                     table.ForeignKey(
-                        name: "FK_StudentGroups_Groups_GroupId",
+                        name: "FK_student_groups_Groups_GroupId",
                         column: x => x.GroupId,
                         principalTable: "Groups",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_StudentGroups_Students_StudentId",
+                        name: "FK_student_groups_Students_StudentId",
                         column: x => x.StudentId,
                         principalTable: "Students",
                         principalColumn: "Id",
@@ -346,7 +346,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "TestStudents",
+                name: "test_students",
                 columns: table => new
                 {
                     TestId = table.Column<int>(type: "int", nullable: false),
@@ -354,15 +354,15 @@ namespace TestingPlatform.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TestStudents", x => new { x.TestId, x.StudentId });
+                    table.PrimaryKey("PK_test_students", x => new { x.TestId, x.StudentId });
                     table.ForeignKey(
-                        name: "FK_TestStudents_Students_StudentId",
+                        name: "FK_test_students_Students_StudentId",
                         column: x => x.StudentId,
                         principalTable: "Students",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_TestStudents_Tests_TestId",
+                        name: "FK_test_students_Tests_TestId",
                         column: x => x.TestId,
                         principalTable: "Tests",
                         principalColumn: "Id",
@@ -394,7 +394,7 @@ namespace TestingPlatform.Migrations
                         column: x => x.StudentId,
                         principalTable: "Students",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_TestResults_Tests_TestId",
                         column: x => x.TestId,
@@ -542,7 +542,7 @@ namespace TestingPlatform.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "StudentGroups",
+                table: "student_groups",
                 columns: new[] { "GroupId", "StudentId" },
                 values: new object[,]
                 {
@@ -611,8 +611,8 @@ namespace TestingPlatform.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_StudentGroups_GroupId",
-                table: "StudentGroups",
+                name: "IX_student_groups_GroupId",
+                table: "student_groups",
                 column: "GroupId");
 
             migrationBuilder.CreateIndex(
@@ -622,24 +622,29 @@ namespace TestingPlatform.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_TestCourses_CourseId",
-                table: "TestCourses",
+                name: "IX_test_courses_CourseId",
+                table: "test_courses",
                 column: "CourseId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TestDirections_DirectionId",
-                table: "TestDirections",
+                name: "IX_test_directions_DirectionId",
+                table: "test_directions",
                 column: "DirectionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TestGroups_GroupId",
-                table: "TestGroups",
+                name: "IX_test_groups_GroupId",
+                table: "test_groups",
                 column: "GroupId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TestProjects_ProjectId",
-                table: "TestProjects",
+                name: "IX_test_projects_ProjectId",
+                table: "test_projects",
                 column: "ProjectId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_test_students_StudentId",
+                table: "test_students",
+                column: "StudentId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_TestResults_AttemptId",
@@ -656,11 +661,6 @@ namespace TestingPlatform.Migrations
                 table: "TestResults",
                 columns: new[] { "TestId", "StudentId", "AttemptId" },
                 unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_TestStudents_StudentId",
-                table: "TestStudents",
-                column: "StudentId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserAttemptAnswers_AttemptId_QuestionId",
@@ -706,25 +706,25 @@ namespace TestingPlatform.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "StudentGroups");
+                name: "student_groups");
 
             migrationBuilder.DropTable(
-                name: "TestCourses");
+                name: "test_courses");
 
             migrationBuilder.DropTable(
-                name: "TestDirections");
+                name: "test_directions");
 
             migrationBuilder.DropTable(
-                name: "TestGroups");
+                name: "test_groups");
 
             migrationBuilder.DropTable(
-                name: "TestProjects");
+                name: "test_projects");
+
+            migrationBuilder.DropTable(
+                name: "test_students");
 
             migrationBuilder.DropTable(
                 name: "TestResults");
-
-            migrationBuilder.DropTable(
-                name: "TestStudents");
 
             migrationBuilder.DropTable(
                 name: "UserSelectedOptions");

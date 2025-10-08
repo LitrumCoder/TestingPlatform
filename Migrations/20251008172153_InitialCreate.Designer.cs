@@ -3,6 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using TestingSystem.Data;
 
@@ -10,10 +11,12 @@ using TestingSystem.Data;
 
 namespace TestingPlatform.Migrations
 {
-    [DbContext(typeof(TestingSystemContext))]
-    partial class TestingSystemContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(AppDbContext))]
+    [Migration("20251008172153_InitialCreate")]
+    partial class InitialCreate
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -352,7 +355,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("GroupId");
 
-                    b.ToTable("StudentGroups");
+                    b.ToTable("student_groups", (string)null);
 
                     b.HasData(
                         new
@@ -379,7 +382,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("TestCourses");
+                    b.ToTable("test_courses", (string)null);
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.TestDirection", b =>
@@ -394,7 +397,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("DirectionId");
 
-                    b.ToTable("TestDirections");
+                    b.ToTable("test_directions", (string)null);
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.TestGroup", b =>
@@ -409,7 +412,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("GroupId");
 
-                    b.ToTable("TestGroups");
+                    b.ToTable("test_groups", (string)null);
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.TestProject", b =>
@@ -424,7 +427,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("TestProjects");
+                    b.ToTable("test_projects", (string)null);
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.TestResult", b =>
@@ -471,7 +474,7 @@ namespace TestingPlatform.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("TestStudents");
+                    b.ToTable("test_students", (string)null);
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.UserAttemptAnswer", b =>
@@ -847,7 +850,7 @@ namespace TestingPlatform.Migrations
             modelBuilder.Entity("TestingPlatform.Models.TestGroup", b =>
                 {
                     b.HasOne("TestingPlatform.Models.Group", "Group")
-                        .WithMany("TestGroups")
+                        .WithMany("Tests")
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -893,7 +896,7 @@ namespace TestingPlatform.Migrations
                     b.HasOne("TestingPlatform.Models.Student", "Student")
                         .WithMany("TestResults")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("TestingSystem.Models.Test", "Test")
@@ -1007,7 +1010,7 @@ namespace TestingPlatform.Migrations
                 {
                     b.Navigation("StudentGroups");
 
-                    b.Navigation("TestGroups");
+                    b.Navigation("Tests");
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.Project", b =>

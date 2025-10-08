@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using TestingSystem.Data;
+using TestingPlatform.Models;
 
 namespace TestingPlatform.Controllers
 {
@@ -7,27 +9,65 @@ namespace TestingPlatform.Controllers
     [ApiController]
     public class Answers : ControllerBase
     {
+        private readonly AppDbContext _db;
+
+        public Answers(AppDbContext db)
+        {
+            _db = db;
+        }
+
         [HttpGet]
-        public IActionResult GetAllAnswers() => Ok("Список всех ответов");
+        public async Task<IActionResult> GetAllAnswers()
+        {
+            var items = await _db.Answers.Include(a=>a.Question).ToListAsync();
+            return Ok(items);
+        }
 
         [HttpGet("{id}")]
-        public IActionResult GetAnswerById(int id)
+        public async Task<IActionResult> GetAnswerById(int id)
         {
-            if (id == 1)
-                return Ok("Ответ 1");
-            return NotFound();
+            var entity = await _db.Answers.FindAsync(id);
+            if (entity == null) return NotFound();
+            return Ok(entity);
         }
 
         [HttpGet("by-test/{testId}")]
-        public IActionResult GetAnswersByTestId(int testId) => Ok($"Отвтеы для теста {testId}");
+        public async Task<IActionResult> GetAnswersByTestId(int testId)
+        {
+            var items = await _db.Answers
+                .Include(a=>a.Question)
+                .Where(a=>a.Question.TestId==testId)
+                .ToListAsync();
+            return Ok(items);
+        }
 
         [HttpPost]
-        public IActionResult CreateAnswer() => Created("/api/answers/1", "Ответ создан");
+        public async Task<IActionResult> CreateAnswer([FromBody] Answer answer)
+        {
+            _db.Answers.Add(answer);
+            await _db.SaveChangesAsync();
+            return Created($"/api/answers/{answer.Id}", answer);
+        }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateAnswer(int id) => NoContent();
+        public async Task<IActionResult> UpdateAnswer(int id, [FromBody] Answer update)
+        {
+            var entity = await _db.Answers.FindAsync(id);
+            if (entity == null) return NotFound();
+            entity.Text = update.Text;
+            entity.IsCorrect = update.IsCorrect;
+            await _db.SaveChangesAsync();
+            return NoContent();
+        }
 
         [HttpDelete("{id}")]
-        public IActionResult DeleteAnswer(int id) => NoContent();
+        public async Task<IActionResult> DeleteAnswer(int id)
+        {
+            var entity = await _db.Answers.FindAsync(id);
+            if (entity == null) return NotFound();
+            _db.Answers.Remove(entity);
+            await _db.SaveChangesAsync();
+            return NoContent();
+        }
     }
 }
