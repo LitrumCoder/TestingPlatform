@@ -1,31 +1,74 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
-using TestingPlatform.Models;
+using TestingPlatform.Domain.Models;
+using TestingPlatform.Infrastructure.Exceptions;
 
 namespace TestingPlatform.Infrastructure.Repositories
 {
-    public class UserRepository : IUserRepository
+    public class UserRepository(AppDbContext appDbContext, IMapper mapper) : IUserRepository
     {
-        private readonly AppDbContext _db;
-
-        public UserRepository(AppDbContext appDbContext)
+        public async Task<IEnumerable<UserDto>> GetAllAsync()
         {
-            _db = appDbContext;
+            var users = await appDbContext.Users.AsNoTracking().ToListAsync();
+            return mapper.Map<IEnumerable<UserDto>>(users);
         }
 
-        public List<User> GetAll()
+        public async Task<UserDto> GetByIdAsync(int id)
         {
-            return _db.Users.AsNoTracking().ToList();
-        }
-
-        public User GetById(int id)
-        {
-            var user = _db.Users
+            var user = await appDbContext.Users
                 .AsNoTracking()
-                .FirstOrDefault(u => u.Id == id);
+                .FirstOrDefaultAsync(u => u.Id == id);
+
             if (user == null)
-                throw new KeyNotFoundException("User not found");
-            return user;
+                throw new EntityNotFoundException("Пользователь не найден.");
+
+            return mapper.Map<UserDto>(user);
+        }
+
+        public async Task<int> CreateAsync(UserDto userDto)
+        {
+            var user = mapper.Map<User>(userDto);
+
+            user.FirstName = userDto.FirstName;
+            user.LastName = userDto.LastName;
+            user.MiddleName = userDto.MiddleName;
+            user.PasswordHash = userDto.Password; // This should be properly hashed in a real implementation
+
+            await appDbContext.AddAsync(user);
+            await appDbContext.SaveChangesAsync();
+
+            return user.Id;
+        }
+
+        public async Task UpdateAsync(UserDto userDto)
+        {
+            var user = await appDbContext.Users.FirstOrDefaultAsync(u => u.Id == userDto.Id);
+
+            if (user == null)
+                throw new EntityNotFoundException("Пользователь не найден.");
+
+            if (appDbContext.Users.Any(u => u.Login == userDto.Login && u.Id != userDto.Id))
+                throw new ArgumentException($"Пользователь с логином {userDto.Login} уже существует.");
+
+            user.FirstName = userDto.FirstName;
+            user.LastName = userDto.LastName;
+            user.MiddleName = userDto.MiddleName;
+            user.Role = userDto.Role;
+
+            await appDbContext.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var user = await appDbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+
+            if (user == null)
+                throw new EntityNotFoundException("Пользователь не найден.");
+
+            appDbContext.Users.Remove(user);
+            await appDbContext.SaveChangesAsync();
         }
     }
 }

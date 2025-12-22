@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using TestingPlatform.Application.Dtos;
-using TestingPlatform.Request;
+using TestingPlatform.Request.Group;
 using TestingPlatform.Responses.Group;
 
 namespace TestingPlatform.Mupping

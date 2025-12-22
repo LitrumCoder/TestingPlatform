@@ -1,34 +1,64 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using TestingPlatform.Models;
-using static TestingPlatform.Enums.Enums;
+using TestingPlatform.Domain.Enums;
 
-namespace TestingPlatform.Models
+namespace TestingPlatform.Domain.Models
 {
+    /// <summary>
+    /// Пользователь
+    /// </summary>
     public class User
     {
+        /// <summary>
+        /// Идентификатор пользователя
+        /// </summary>
         public int Id { get; set; }
 
-        [Required]
-        public string Login { get; set; } = string.Empty;
+        /// <summary>
+        /// Логин
+        /// </summary>
+        public string Login { get; set; }
 
-        [Required]
-        public string PasswordHash { get; set; } = string.Empty;
+        /// <summary>
+        /// Хэш пароля
+        /// </summary>
+        public string PasswordHash { get; set; }
 
-        [Required]
-        public string Email { get; set; } = string.Empty;
+        /// <summary>
+        /// Email
+        /// </summary>
+        public string Email { get; set; }
 
-        [Required]
-        public string FirstName { get; set; } = string.Empty;
+        /// <summary>
+        /// Имя
+        /// </summary>
+        public string FirstName { get; set; }
 
+        /// <summary>
+        /// Отчество
+        /// </summary>
         public string? MiddleName { get; set; }
 
-        [Required]
-        public string LastName { get; set; } = string.Empty;
+        /// <summary>
+        /// Фамилия
+        /// </summary>
+        public string LastName { get; set; }
 
+        /// <summary>
+        /// Роль (менеджер или студент)
+        /// </summary>
         public UserRole Role { get; set; }
 
-        public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+        /// <summary>
+        /// Время создания
+        /// </summary>
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public virtual Student? Student { get; set; }
+        /// <summary>
+        /// Если роль студент - должна быть запись в таблице Student
+        /// </summary>
+        public Student? Student { get; set; }
+
+        //TODO: практика
+        public List<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     }
 }

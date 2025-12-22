@@ -1,25 +1,57 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TestingPlatform.Models
+namespace TestingPlatform.Domain.Models
 {
+    /// <summary>
+    /// Студент
+    /// </summary>
     public class Student
     {
+        /// <summary>
+        /// Идентификатор
+        /// </summary>
         public int Id { get; set; }
 
-        [Required]
-        [MaxLength(30)]
-        public string Phone { get; set; } = string.Empty;
+        /// <summary>
+        /// Номер телефона
+        /// </summary>
+        public string Phone { get; set; }
 
-        [Required]
-        public string VkProfileLink { get; set; } = string.Empty;
+        /// <summary>
+        /// Ссылка на профиль в ВК
+        /// </summary>
+        public string VkProfileLink { get; set; }
 
-        [Required]
+        //TODO: практика, добавлено поле для хранения пути до картинки
+        /// <summary>
+        /// Путь до картинки
+        /// </summary>
+        public string? AvatarPath { get; set; }
+
+        /// <summary>
+        /// 1:1 к пользователю (обязателен для студента)
+        /// </summary>
         public int UserId { get; set; }
+        public User User { get; set; }
 
-        public virtual User User { get; set; } = null!;
-        public virtual ICollection<StudentGroup> StudentGroups { get; set; } = new List<StudentGroup>();
-        public virtual ICollection<TestStudent> TestStudents { get; set; } = new List<TestStudent>();
-        public virtual ICollection<Attempt> Attempts { get; set; } = new List<Attempt>();
-        public virtual ICollection<TestResult> TestResults { get; set; } = new List<TestResult>();
+        /// <summary>
+        /// Группы, в которых находится ученик
+        /// </summary>
+        public List<Group> Groups { get; set; } = new List<Group>();
+
+        /// <summary>
+        /// Какие были назначены тесты конкретному студенты
+        /// </summary>
+        public List<Test> Tests { get; set; } = new List<Test>();
+
+        /// <summary>
+        /// Попытки студента в прохождении тестов
+        /// </summary>
+        public List<Attempt> Attempts { get; set; } = new List<Attempt>();
+
+        /// <summary>
+        /// Итоговые баллы за тест
+        /// </summary>
+        public List<TestResult> TestResults { get; set; } = new List<TestResult>();
     }
 }

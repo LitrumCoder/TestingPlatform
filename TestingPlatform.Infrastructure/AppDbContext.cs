@@ -22,6 +22,7 @@ namespace TestingPlatform.Infrastructure
         public DbSet<UserSelectedOption> UserSelectedOptions { get; set; }
         public DbSet<UserTextAnswer> UserTextAnswers { get; set; }
         public DbSet<TestResult> TestResults { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
 
         public DbSet<StudentGroup> StudentGroups { get; set; }
@@ -49,6 +50,7 @@ namespace TestingPlatform.Infrastructure
             ConfigureUserSelectedOption(modelBuilder);
             ConfigureUserTextAnswer(modelBuilder);
             ConfigureTestResult(modelBuilder);
+            ConfigureRefreshToken(modelBuilder);
             SeedData(modelBuilder);
         }
 
@@ -369,6 +371,20 @@ namespace TestingPlatform.Infrastructure
                       .WithMany(s => s.TestResults)
                       .HasForeignKey(tr => tr.StudentId)
                       .OnDelete(DeleteBehavior.Restrict); // Изменено на Restrict для избежания множественных каскадных путей
+            });
+        }
+
+        private void ConfigureRefreshToken(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<RefreshToken>(entity =>
+            {
+                entity.HasKey(rt => rt.Id);
+
+                entity.HasIndex(rt => rt.TokenHash);
+
+                entity.HasOne(rt => rt.User)
+                      .WithMany(u => u.RefreshTokens)
+                      .HasForeignKey(rt => rt.UserId);
             });
         }
 
